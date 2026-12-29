@@ -1,12 +1,15 @@
 .venv/
 venv/
+.tools/
 __pycache__/
 *.py[cod]
+*.tsbuildinfo
 .pytest_cache/
 .next/
 node_modules/
 dist/
 build/
+out/
 .env
 .env.*
 !.env.example

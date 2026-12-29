@@ -8,10 +8,11 @@ AgriMind AI is an offline-first **multi-agent investigation workspace**, not a c
 
 ```text
 CropHealthAI/
-├── apps/web/                         Next.js App Router + TypeScript + Tailwind
-│   ├── app/                          Main workspace and global styles
-│   ├── components/                   Investigation intake, trace, charts and reports
-│   └── lib/types.ts                  Frontend contracts matching the API
+├── app/                              Next.js App Router and global styles
+├── components/                       Investigation intake, trace, charts and reports
+├── lib/                              Frontend contracts and localization
+├── public/                           Static assets
+├── package.json                      Next.js scripts and dependencies
 ├── services/api/
 │   ├── agents/                       Observation, disease, pest, soil, environment,
 │   │                                 supervisor, and escalation agents
@@ -49,7 +50,13 @@ The four evidence nodes branch from the observation node and join at the supervi
 
 ## English and Hindi interface
 
-Use the **EN / हिंदी** control in the navigation to switch the interface language. Navigation, intake labels, investigation statuses, dashboard text, and report headings are translated; farmer-entered descriptions and agent-generated evidence remain in their original language. Scientific names may also remain in English. The header displays the visitor's local time, and the landing page and dashboard greeting adjusts to the visitor's local time of day. Language selection applies for the current page session.
+Use the **EN / हिंदी** control in the navigation to switch the interface language. Navigation, intake labels, investigation statuses, dashboard text, and report headings are translated; farmer-entered descriptions and agent-generated evidence remain in their original language. Scientific names may also remain in English. The header displays the visitor’s local time, and the landing page and dashboard greetings adjust to the visitor’s local time of day. Language selection applies for the current page session.
+
+## Deploy the frontend to GitHub Pages
+
+The repository includes a GitHub Actions workflow that exports the Next.js frontend as a static site under `/Crop-health-ai` and deploys it to GitHub Pages whenever `main` is updated. In the GitHub repository, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. Then push the complete project, including the root-level Next.js files and `.github/workflows/deploy-pages.yml`, to the `main` branch.
+
+If the repository contains only this README, GitHub Pages will render the README instead of the application; the app source and deployment workflow must also be present in the repository. GitHub Pages hosts only static files, not the FastAPI backend. To run investigations on the published site, deploy the API separately, add its public URL as the repository Actions variable `NEXT_PUBLIC_API_BASE_URL`, and allow the Pages origin in the API's `ALLOWED_ORIGINS`. Without a hosted API, the frontend will still load, but sample-case and investigation requests will be unavailable.
 
 ## Requirements
 
@@ -81,7 +88,7 @@ Verify `http://127.0.0.1:8000/api/health`. Interactive API documentation is at `
 ### 2. Frontend terminal
 
 ```powershell
-cd C:\Users\userrr\Documents\SmartAttend\CropHealthAI\apps\web
+cd C:\Users\userrr\Documents\SmartAttend\CropHealthAI
 Copy-Item .env.local.example .env.local
 npm install
 npm run dev
@@ -101,7 +108,7 @@ cd C:\Users\userrr\Documents\SmartAttend\CropHealthAI
 Frontend typecheck and production build:
 
 ```powershell
-cd C:\Users\userrr\Documents\SmartAttend\CropHealthAI\apps\web
+cd C:\Users\userrr\Documents\SmartAttend\CropHealthAI
 npm run typecheck
 npm run build
 ```
